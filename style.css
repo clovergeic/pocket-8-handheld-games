@@ -1,0 +1,82 @@
+  :root{
+    --bg1:#151826; --bg2:#0b0d16;
+    --shell1:#e7e4dc; --shell2:#cbc7bd; --shell3:#a8a399;
+    --bezel:#2c2e38; --bezel2:#191b22;
+    --ink:#33343c; --accent:#e0485a; --accent2:#b63345;
+    --dpad:#30323b; --dpad-hi:#484b57;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;}
+  html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 25%,var(--bg1),var(--bg2) 75%);font-family:ui-monospace,"SFMono-Regular","DejaVu Sans Mono","PingFang SC","Microsoft YaHei",monospace;color:#e9e6df;}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .stage{transform-origin:center center;display:flex;flex-direction:column;align-items:center;gap:12px;}
+
+  .console{
+    width:392px;padding:16px 20px 18px;border-radius:22px 22px 54px 22px;
+    background:linear-gradient(150deg,var(--shell1) 0%,var(--shell2) 55%,var(--shell3) 100%);
+    box-shadow:
+      0 26px 60px rgba(0,0,0,.65),
+      0 2px 0 rgba(255,255,255,.75) inset,
+      -4px -4px 12px rgba(255,255,255,.35) inset,
+      0 8px 0 #8f8b82;
+    position:relative;
+  }
+  .console::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;border:1px solid rgba(255,255,255,.35);pointer-events:none;}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;padding:0 6px 10px;}
+  .brand{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--ink);}
+  .brand b{color:var(--accent);}
+  .brand-sub{font-size:8px;letter-spacing:1px;color:#78767e;}
+  .power{display:flex;align-items:center;gap:6px;font-size:8px;color:#7a7880;letter-spacing:1px;}
+  .led{width:7px;height:7px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 8px #ff4d5e,0 0 2px #fff inset;}
+
+  .bezel{
+    background:linear-gradient(160deg,var(--bezel),var(--bezel2));
+    border-radius:14px 14px 30px 14px;padding:14px 16px 18px;
+    box-shadow:0 3px 8px rgba(0,0,0,.35) inset,0 1px 0 rgba(255,255,255,.5);
+    position:relative;
+  }
+  .bezel-label{position:absolute;left:18px;bottom:5px;font-size:7px;letter-spacing:2px;color:#8b8d9a;}
+  .screen-wrap{position:relative;border-radius:4px;overflow:hidden;background:#0c1220;box-shadow:0 0 0 2px #12141c,0 4px 14px rgba(0,0,0,.6) inset;}
+  canvas{display:block;width:100%;height:auto;image-rendering:auto;}
+  .scanlines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.045) 0px,rgba(0,0,0,.045) 1px,transparent 1px,transparent 4px);}
+  .glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 35%,rgba(255,255,255,.02) 100%);}
+  .lcd canvas{filter:sepia(1) saturate(3.6) hue-rotate(48deg) contrast(1.15) brightness(.95);}
+  .lcd .glare{opacity:.5;}
+
+  .controls{display:flex;align-items:center;justify-content:space-between;padding:22px 12px 8px;}
+  .dpad{position:relative;width:106px;height:106px;touch-action:none;}
+  .dpad .arm{position:absolute;background:linear-gradient(180deg,var(--dpad-hi),var(--dpad));box-shadow:0 3px 0 #1c1e24,0 1px 0 rgba(255,255,255,.18) inset;border-radius:6px;}
+  .dpad .v{width:34px;height:106px;left:36px;}
+  .dpad .h{height:34px;width:106px;top:36px;}
+  .dpad .center{position:absolute;left:43px;top:43px;width:20px;height:20px;border-radius:50%;background:#24262e;box-shadow:0 1px 3px rgba(0,0,0,.5) inset;}
+  .dpad .arrow{position:absolute;font-size:0;pointer-events:none;}
+  .dpad .arrow::after{content:"";display:block;border:6px solid transparent;}
+  .dpad .up{left:47px;top:10px;} .dpad .up::after{border-bottom-color:#9ca0ae;border-top:0;}
+  .dpad .down{left:47px;bottom:10px;} .dpad .down::after{border-top-color:#9ca0ae;border-bottom:0;}
+  .dpad .left{left:10px;top:47px;} .dpad .left::after{border-right-color:#9ca0ae;border-left:0;}
+  .dpad .right{right:10px;top:47px;} .dpad .right::after{border-left-color:#9ca0ae;border-right:0;}
+  .dpad.pressed .v,.dpad.pressed .h{filter:brightness(.82);transform:translateY(2px);}
+  .key-hit{filter:brightness(1.25)!important;transform:translateY(3px)!important;}
+
+  .ab{display:flex;align-items:flex-end;gap:14px;padding-right:6px;transform:rotate(-16deg) translateY(4px);}
+  .round-btn{width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;touch-action:none;position:relative;
+    background:radial-gradient(circle at 34% 28%,#ff7684,var(--accent) 55%,var(--accent2));
+    box-shadow:0 4px 0 #8d2432,0 5px 10px rgba(0,0,0,.35),0 1px 2px rgba(255,255,255,.5) inset;
+    color:#fff;font-weight:900;font-size:15px;transition:transform .05s;}
+  .round-btn.b{transform:translateY(15px);}
+  .round-btn.hit{transform:translateY(4px);box-shadow:0 1px 0 #8d2432,0 2px 4px rgba(0,0,0,.35);}
+  .round-btn.b.hit{transform:translateY(19px);}
+
+  .bottom-row{display:flex;align-items:center;justify-content:center;gap:34px;padding-top:10px;}
+  .pill{width:44px;height:14px;border-radius:10px;border:none;cursor:pointer;touch-action:none;
+    background:linear-gradient(180deg,#6f727f,#474956);box-shadow:0 2px 0 #2c2e38,0 1px 0 rgba(255,255,255,.2) inset;transform:rotate(-18deg);}
+  .pill.hit{transform:rotate(-18deg) translateY(2px);}
+  .pill-label{font-size:8px;color:#6e6c74;letter-spacing:1px;margin-top:4px;text-align:center;}
+  .speaker{position:absolute;right:22px;bottom:18px;display:flex;gap:4px;transform:rotate(-24deg);}
+  .speaker i{display:block;width:3px;height:26px;border-radius:3px;background:#9d9990;box-shadow:1px 1px 1px rgba(255,255,255,.4) inset,1px 1px 2px rgba(0,0,0,.25);}
+
+  .utility{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;}
+  .util-btn{background:rgba(255,255,255,.08);color:#d8d5cc;border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    padding:7px 14px;font:700 11px/1 ui-monospace,"PingFang SC","Microsoft YaHei",monospace;cursor:pointer;letter-spacing:.5px;}
+  .util-btn:hover{background:rgba(255,255,255,.16);}
+  .util-btn.on{background:rgba(224,72,90,.25);border-color:rgba(224,72,90,.6);color:#ffd7dc;}
+  .tips{font-size:10px;color:#8e91a3;text-align:center;line-height:1.6;letter-spacing:.3px;}
